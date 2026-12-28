@@ -2,6 +2,12 @@
 
 DSViz is a header-only C++11 library for visualization node-based data structure for generating GraphViz dot files. You can copy and put it anywhere you like. 
 
+[<img src="doc/gallery/red_black.svg" width="260" alt="Red-black tree from the DSViz gallery">](GALLERY.md)
+
+[Explore all eight visualizations and their C++ examples →](GALLERY.md)
+
+## Getting started
+
 To visualize your data structure, there are two approaches: invasive or non-invasive
 
 ## Basic invasive approach
