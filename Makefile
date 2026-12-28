@@ -48,3 +48,13 @@ coverage:
 
 clean:
 	rm -rf bin
+
+.PHONY: gallery
+GALLERY_EXAMPLES := search red_black avl bplus trie list ast cfg
+gallery: $(addprefix doc/gallery/,$(addsuffix .svg,$(GALLERY_EXAMPLES)))
+
+doc/gallery/%.svg: example/%.cpp example/view.hpp dsv.hpp $(BUILD_DIR)/.flags
+	@mkdir -p $(@D)
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $< $(LDFLAGS) -o $(BUILD_DIR)/gallery-$*
+	$(BUILD_DIR)/gallery-$* > $(BUILD_DIR)/gallery-$*.dot
+	$(DOT) -Tsvg $(BUILD_DIR)/gallery-$*.dot -o $@
